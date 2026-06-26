@@ -1,6 +1,8 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from 'react';
 
-const Stats: React.FC = () => {
+export default function Stats() {
   const statistics = [
     { value: 3, suffix: '+', label: 'Operated Years' },
     { value: 100, suffix: '+', label: 'Companies from Various Industries' },
@@ -51,11 +53,11 @@ const Stats: React.FC = () => {
   return (
     <section
       ref={statsRef}
-      className="bg-gradient-to-r from-brand-orange to-brand-pink py-3 px-4 shadow-[0_10px_30px_-10px_rgba(216,27,96,0.3)]"
+      className="bg-gradient-to-r from-brand-orange to-brand-pink py-3 px-4 shadow-[0_10px_30px_-10px_rgba(216,27,96,0.3)] overflow-hidden"
     >
       <div className="mx-auto max-w-7xl">
 
-        {/* MOBILE (SCROLL + COUNT-UP) */}
+        {/* MOBILE */}
         <div className="block overflow-hidden lg:hidden">
           <div className="flex w-max animate-scroll-x">
             {[...statistics, ...statistics].map((stat, idx) => (
@@ -64,7 +66,7 @@ const Stats: React.FC = () => {
                 className="flex flex-col items-center justify-center px-6 py-6 min-w-[150px]"
               >
                 <span className="text-2xl font-black leading-none text-white">
-                  {counts[idx]}{stat.suffix}
+                  {counts[idx % statistics.length]}{stat.suffix}
                 </span>
 
                 <span className="mt-2 text-sm font-semibold text-center text-white/90">
@@ -75,7 +77,7 @@ const Stats: React.FC = () => {
           </div>
         </div>
 
-        {/* DESKTOP (COUNT-UP) */}
+        {/* DESKTOP */}
         <div className="hidden grid-cols-4 text-center divide-x lg:grid divide-white/20">
           {statistics.map((stat, idx) => (
             <div
@@ -96,6 +98,4 @@ const Stats: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default Stats;
+}

@@ -1,36 +1,37 @@
 import React from 'react';
-import posting1 from '../../assets/image/posting1.png';
-import posting2 from '../../assets/image/posting2.png';
-import posting3 from '../../assets/image/posting3.png';
+import Link from 'next/link';
+import posting1 from '@/assets/image/posting1.png';
+import posting2 from '@/assets/image/posting2.png';
+import posting3 from '@/assets/image/posting3.png';
 
-const Hero: React.FC = () => {
+export default function Hero() {
   return (
     <section className="bg-[#FFF5F0] pt-5 pb-10 px-4 sm:px-6">
       <div className="flex flex-col items-center mx-auto text-center max-w-6xl">
 
         {/* Sub Title */}
         <h2 className="mb-2 text-sm font-bold tracking-wide text-gray-700 uppercase md:text-lg">
-          Jasa Pembuatan Website
+          IT Consultant & Solusi Digital
         </h2>
 
         {/* Title */}
         <div className="mb-3 space-y-1">
           <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-brand-pink">
-            Solusi Digital Terpercaya untuk
+            Partner Terpercaya untuk
           </h1>
           <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-brand-orange">
-            Website Bisnis Anda
+            Website, Aplikasi Mobile & Chatbot
           </h1>
         </div>
 
         {/* Description */}
         <p className="max-w-xl mb-5 text-xs md:text-sm text-black leading-relaxed">
-         Kami membantu bisnis Anda tampil profesional di dunia digital melalui layanan pembuatan website yang modern, cepat, dan responsif.
+          Atasi Digital membantu bisnis Anda bertransformasi ke ranah digital secara profesional. Kami merancang dan membangun website modern, aplikasi mobile yang responsif, hingga sistem chatbot pintar berbasis AI.
         </p>
 
         {/* Button */}
-        <a
-          href="#kontak"
+        <Link
+          href="/kontak"
           className="inline-flex items-center justify-center px-4 py-2 
           bg-gradient-to-r from-[#FF9100] to-[#C52067] 
           text-white rounded-xl font-semibold text-sm 
@@ -38,20 +39,20 @@ const Hero: React.FC = () => {
           shadow-md shadow-orange-500/20 mb-5"
         >
           Konsultasi Sekarang!
-        </a>
+        </Link>
 
         {/* Image */}
         <div className="flex flex-wrap items-center justify-center gap-3">
 
           <img
-            src={posting1}
+            src={posting1.src}
             alt="Mockup 1"
             className="w-[45%] md:w-[25%] object-contain rounded-xl shadow-lg animate-fade-up 
             animate-float-slow"
           />
 
           <img
-            src={posting2}
+            src={posting2.src}
             alt="Mockup 2"
             className="w-[17%] md:w-[9%] object-contain rounded-xl shadow-lg 
             animate-fade-up"
@@ -59,7 +60,7 @@ const Hero: React.FC = () => {
           />
 
           <img
-            src={posting3}
+            src={posting3.src}
             alt="Mockup 3"
             className="w-[45%] md:w-[25%] object-contain rounded-xl shadow-lg 
             animate-fade-up animate-float-slow"
@@ -71,6 +72,4 @@ const Hero: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

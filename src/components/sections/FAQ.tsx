@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 
 const FAQItem: React.FC<{
@@ -19,7 +21,7 @@ const FAQItem: React.FC<{
         <span>{question}</span>
 
         <span
-          className={`w-7 h-7 flex items-center justify-center rounded-full text-white font-bold transition-all
+          className={`w-7 h-7 flex items-center justify-center rounded-full text-white font-bold transition-all shrink-0 ml-2
             ${isOpen ? 'bg-white/30 text-white' : 'bg-white/20 text-white'}`}
         >
           {isOpen ? '-' : '+'}
@@ -41,41 +43,41 @@ const FAQItem: React.FC<{
   );
 };
 
-const FAQ: React.FC = () => {
+export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
     {
       question: "Bagaimana cara menggunakan jasa Atasi Digital?",
-      answer: "Cukup hubungi kami melalui WhatsApp atau isi form konsultasi di website. Kami akan bantu dari awal hingga selesai."
+      answer: "Cukup hubungi kami melalui WhatsApp atau isi form konsultasi di halaman Kontak. Tim konsultan IT kami siap membantu menganalisis kebutuhan spesifik bisnis Anda."
     },
     {
-      question: "Bagaimana dengan sistem pembayaran?",
-      answer: "Waktu pengerjaan bergantung pada kompleksitas fitur. Website company profile umumnya 1-2 minggu, sementara e-commerce dan aplikasi kustom dapat memakan waktu 1-3 bulan."
+      question: "Apa saja layanan utama yang ditawarkan Atasi Digital?",
+      answer: "Kami melayani konsultasi IT, pembuatan website (company profile, e-commerce, portal berita, custom web app), pembuatan aplikasi mobile (iOS & Android), serta sistem chatbot cerdas & integrasi AI."
     },
     {
       question: "Berapa lama waktu pengerjaan project?",
-      answer: "Tentu. Setiap paket sudah termasuk siklus revisi agar hasil akhir sesuai dengan ekspektasi visual maupun fungsional Anda."
+      answer: "Waktu pengerjaan bergantung pada kompleksitas fitur. Website profil perusahaan umumnya membutuhkan waktu 1-2 minggu, sedangkan sistem kustom, e-commerce besar, aplikasi mobile, atau chatbot kustom memakan waktu 1-3 bulan."
     },
     {
-      question: "Apakah Atasi Digital menyediakan revisi?",
-      answer: "Ya, kami membangun website dengan struktur yang SEO-friendly. Kami juga menawarkan layanan SEO berkelanjutan sebagai layanan tambahan."
+      question: "Bagaimana dengan sistem pembayaran?",
+      answer: "Kami menawarkan opsi pembayaran yang ramah anggaran. Klien dapat melakukan pembayaran uang muka (DP) sebesar 50% di awal proyek, dan pelunasan 50% sisanya dilakukan setelah proyek rampung."
     },
     {
-      question: "Apakah bisa konsultasi sebelum memesan jasa?",
-      answer: "Keamanan adalah prioritas kami. Semua pembuatan web dan aplikasi dilengkapi standar enkripsi SSL dan penanganan server yang handal."
+      question: "Apakah Atasi Digital menyediakan revisi dan pemeliharaan?",
+      answer: "Tentu. Semua paket layanan kami sudah mencakup kuota revisi selama masa pengembangan, serta garansi pemeliharaan (maintenance) pasca-rilis untuk memastikan sistem berjalan lancar."
     },
     {
-      question: "Apakah Atasi Digital menerima berbagai jenis project?",
-      answer: "Sangat bisa. Tim Desainer UI/UX kami akan membuat purwarupa desain yang spesifik mengikuti brand guidelines yang Anda miliki."
+      question: "Apakah produk website yang dibuat sudah SEO-friendly?",
+      answer: "Ya, kami membangun website dan web app dengan struktur ramah mesin pencari (SEO-friendly) untuk mempermudah visibilitas bisnis Anda di Google. Kami juga menggunakan teknologi modern seperti Next.js untuk performa loading super cepat."
     }
   ];
 
   const handleToggle = (index: number) => {
     if (openIndex === index) {
-      setOpenIndex(null); // klik lagi untuk menutup
+      setOpenIndex(null);
     } else {
-      setOpenIndex(index); // buka item baru & tutup item lama
+      setOpenIndex(index);
     }
   };
 
@@ -97,7 +99,7 @@ const FAQ: React.FC = () => {
         </h2>
 
         <h2 className="text-xl font-extrabold md:text-xl text-brand-orange">
-          Client Atasi Digital
+          Klien Atasi Digital
         </h2>
       </div>
 
@@ -132,6 +134,4 @@ const FAQ: React.FC = () => {
 
     </section>
   );
-};
-
-export default FAQ;
+}

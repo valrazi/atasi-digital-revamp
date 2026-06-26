@@ -1,11 +1,13 @@
 import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, Mail, Globe, MessageCircle, Share2, Rss } from 'lucide-react';
-import logoAtasi from '../assets/icon/logo_atasi_digital.png';
+import logoAtasi from '@/assets/icon/logo_atasi_digital.png';
 
-const Footer: React.FC = () => {
+export default function Footer() {
   return (
     <>
-      {/* GARIS GRADASI (TETAP BESAR) */}
+      {/* GARIS GRADASI */}
       <div className="w-full bg-gradient-to-r from-brand-orange to-brand-pink py-4 shadow-[0_10px_30px_-10px_rgba(216,27,96,0.3)]" />
 
       <footer className="bg-white border-t border-gray-200">
@@ -15,10 +17,10 @@ const Footer: React.FC = () => {
 
             {/* Brand */}
             <div>
-              <img
+              <Image
                 src={logoAtasi}
                 alt="Logo"
-                className="mb-4 h-14"
+                className="mb-4 h-14 w-auto object-contain"
               />
               <p className="text-xs leading-relaxed text-gray-600">
                 Alamat: Jl. Mawar No. 10<br />
@@ -33,10 +35,10 @@ const Footer: React.FC = () => {
                 Layanan
               </h3>
               <ul className="mt-2 space-y-2">
-                <li><a href="#" className="text-xs text-gray-600 hover:text-brand-orange">Website Desktop</a></li>
-                <li><a href="#" className="text-xs text-gray-600 hover:text-brand-orange">Aplikasi Mobile</a></li>
-                <li><a href="#" className="text-xs text-gray-600 hover:text-brand-orange">UI/UX Design</a></li>
-                <li><a href="#" className="text-xs text-gray-600 hover:text-brand-orange">Desain Grafis</a></li>
+                <li><Link href="/produk" className="text-xs text-gray-600 hover:text-brand-orange">Website & Web App</Link></li>
+                <li><Link href="/produk" className="text-xs text-gray-600 hover:text-brand-orange">Aplikasi Mobile</Link></li>
+                <li><Link href="/" className="text-xs text-gray-600 hover:text-brand-orange">Sistem Chatbot AI</Link></li>
+                <li><Link href="/portofolio" className="text-xs text-gray-600 hover:text-brand-orange">UI/UX Design</Link></li>
               </ul>
             </div>
 
@@ -47,19 +49,19 @@ const Footer: React.FC = () => {
               </h3>
               <ul className="mt-2 space-y-3">
                 <li className="flex items-center gap-2 text-xs text-gray-600">
-                  <div className="p-1.5 text-white rounded-full bg-brand-pink">
+                  <div className="p-1.5 text-white rounded-full bg-brand-pink flex justify-center items-center">
                     <Phone size={12} />
                   </div>
                   0812-3456-7890
                 </li>
                 <li className="flex items-center gap-2 text-xs text-gray-600">
-                  <div className="p-1.5 text-white rounded-full bg-brand-pink">
+                  <div className="p-1.5 text-white rounded-full bg-brand-pink flex justify-center items-center">
                     <Phone size={12} />
                   </div>
                   0822-5555-5555
                 </li>
                 <li className="flex items-center gap-2 text-xs text-gray-600">
-                  <div className="p-1.5 text-white rounded-full bg-brand-pink">
+                  <div className="p-1.5 text-white rounded-full bg-brand-pink flex justify-center items-center">
                     <Mail size={12} />
                   </div>
                   atasi.digital@gmail.com
@@ -77,7 +79,7 @@ const Footer: React.FC = () => {
                   <a
                     key={i}
                     href="#"
-                    className="p-1.5 text-white transition rounded-full bg-brand-pink hover:bg-brand-orange"
+                    className="p-1.5 text-white transition rounded-full bg-brand-pink hover:bg-brand-orange flex justify-center items-center"
                   >
                     <Icon size={14} />
                   </a>
@@ -98,6 +100,4 @@ const Footer: React.FC = () => {
       </footer>
     </>
   );
-};
-
-export default Footer;
+}

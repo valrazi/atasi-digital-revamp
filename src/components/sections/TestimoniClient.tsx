@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useState } from 'react';
 import { Star, User } from 'lucide-react';
 import { motion, useMotionValue, useAnimationFrame } from 'framer-motion';
@@ -23,7 +25,7 @@ const testimonials = [
   },
 ];
 
-const Testimoni: React.FC = () => {
+export default function TestimoniClient() {
   const x = useMotionValue(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -61,7 +63,7 @@ const Testimoni: React.FC = () => {
       {/* CONTENT */}
       <div className="relative z-10 w-full pb-40">
 
-        {/* BACKGROUND (TIDAK DIUBAH) */}
+        {/* BACKGROUND */}
         <div className="absolute top-[160px] bottom-0 left-0 right-0 bg-white z-0"></div>
 
         {/* AREA CARD */}
@@ -117,6 +119,4 @@ const Testimoni: React.FC = () => {
       </div>
     </div>
   );
-};
-
-export default Testimoni;
+}

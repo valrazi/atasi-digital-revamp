@@ -1,19 +1,19 @@
 import React from 'react';
-import benefitImg from '../../assets/image/benefit.png';
+import benefitImg from '@/assets/image/benefit.png';
 
-const Benefits: React.FC = () => {
+export default function Benefits() {
   const benefits = [
     {
       title: 'Gratis Konsultasi',
-      desc: 'Jika anda masih bingung tidak perlu sungkan untuk konsultasi dengan kami mengenai project anda untuk mencapai tujuan yang terbaik'
+      desc: 'Jika Anda masih bingung mengenai konsep digital bisnis Anda, tidak perlu sungkan untuk berkonsultasi dengan tim IT consultant kami untuk mencapai solusi terbaik.'
     },
     {
       title: 'Harga Bersahabat',
-      desc: 'Tidak perlu khawatir soal harga anda bisa negosiasi dahulu dan anda bisa membayar 50% diawal jika belom memiliki cukup anggaran'
+      desc: 'Kami memahami kebutuhan anggaran Anda. Kami menawarkan skema pembayaran yang fleksibel (DP 50% di awal) serta negosiasi yang bersahabat.'
     },
     {
-      title: 'Terpercaya',
-      desc: 'Profesionalitas dari para developer dan designer kami membuat dipercaya oleh pelanggan kami sehingga tidak perlu diragukan lagi'
+      title: 'Terpercaya & Profesional',
+      desc: 'Didukung oleh pengembang (developer) dan desainer profesional yang berpengalaman dalam menangani berbagai macam proyek IT, sehingga kualitas terjamin.'
     }
   ];
 
@@ -33,19 +33,19 @@ const Benefits: React.FC = () => {
               </h3>
 
               <h2 className="mb-1 text-lg font-extrabold md:text-xl text-brand-pink">
-                Mengapa Harus Menggunakan
+                Mengapa Memilih Kami sebagai
               </h2>
 
               <h2 className="mb-3 text-lg font-extrabold md:text-xl text-brand-orange">
-                Jasa Website & Aplikasi?
+                Partner IT & Digital Anda?
               </h2>
             </div>
 
             {/* IMAGE */}
             <div className="flex justify-center w-full mt-3 md:mt-4">
               <img 
-                src={benefitImg} 
-                alt="Benefit"
+                src={benefitImg.src} 
+                alt="Benefit Bekerja Sama Dengan Atasi Digital"
                 className="object-contain w-[60%] max-w-xs md:max-w-sm mx-auto lg:mx-0 drop-shadow-lg"
               />
             </div>
@@ -77,6 +77,4 @@ const Benefits: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default Benefits;
+}

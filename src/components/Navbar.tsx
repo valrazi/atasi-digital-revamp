@@ -1,9 +1,13 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 import {
   Home, Monitor, Grid, MessageSquare, Phone, X
 } from 'lucide-react';
-import logoAtasi from '../assets/icon/logo_atasi_digital.png';
+import logoAtasi from '@/assets/icon/logo_atasi_digital.png';
 
 const navLinks = [
   { name: 'Beranda', href: '/', icon: Home },
@@ -13,12 +17,12 @@ const navLinks = [
   { name: 'Hubungi Kami', href: '/kontak', icon: Phone },
 ];
 
-const Navbar: React.FC = () => {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [animateLinks, setAnimateLinks] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
-  const checkActive = (href: string) => location.pathname === href;
+  const checkActive = (href: string) => pathname === href;
 
   const openDrawer = () => {
     setIsOpen(true);
@@ -42,12 +46,13 @@ const Navbar: React.FC = () => {
         <div className="w-full max-w-5xl bg-white/85 backdrop-blur-xl border border-black/[0.06] shadow-sm rounded-[18px]">
           <div className="px-4 flex justify-between h-[55px] items-center">
 
-            {/* Logo (IMAGE ONLY) */}
-            <Link to="/" className="flex items-center">
-              <img
+            {/* Logo */}
+            <Link href="/" className="flex items-center">
+              <Image
                 src={logoAtasi}
                 alt="logo"
-                className="object-contain h-10"
+                className="object-contain h-10 w-auto"
+                priority
               />
             </Link>
 
@@ -58,7 +63,7 @@ const Navbar: React.FC = () => {
                 return (
                   <Link
                     key={link.name}
-                    to={link.href}
+                    href={link.href}
                     className={`px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide transition-all duration-200
                       ${isActive
                         ? 'bg-gradient-to-r from-[#FF9100] to-[#C52067] text-white shadow-sm'
@@ -73,6 +78,7 @@ const Navbar: React.FC = () => {
 
             {/* Hamburger */}
             <button
+              aria-label="Toggle Menu"
               className={`md:hidden w-[34px] h-[34px] rounded-[10px] border flex flex-col items-center justify-center gap-[4px]
                 transition-all duration-200
                 ${isOpen
@@ -116,9 +122,10 @@ const Navbar: React.FC = () => {
 
           {/* Header */}
           <div className="flex items-center px-5 pb-3 border-b border-black/[0.06]">
-            <img
+            <Image
               src={logoAtasi}
-              className="h-7"
+              alt="logo"
+              className="h-7 w-auto object-contain"
             />
             <button
               onClick={closeDrawer}
@@ -137,7 +144,7 @@ const Navbar: React.FC = () => {
               return (
                 <Link
                   key={link.name}
-                  to={link.href}
+                  href={link.href}
                   onClick={closeDrawer}
                   style={{ transitionDelay: animateLinks ? `${i * 60}ms` : '0ms' }}
                   className={`flex items-center gap-3 px-3 py-[11px] rounded-xl transition-all duration-300
@@ -169,6 +176,4 @@ const Navbar: React.FC = () => {
       </div>
     </>
   );
-};
-
-export default Navbar;
+}

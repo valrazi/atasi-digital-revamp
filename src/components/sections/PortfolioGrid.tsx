@@ -1,14 +1,18 @@
+"use client";
+
 import React, { useState } from 'react';
-import portfolio1 from '../assets/image/portfolio1.png';
-import portfolio2 from '../assets/image/portfolio2.png';
-import portfolio3 from '../assets/image/portfolio3.png';
-import portfolio4 from '../assets/image/portfolio4.png';
-import portfolio5 from '../assets/image/portfolio5.png';
-import portfolio6 from '../assets/image/portfolio6.png';
-import portfolio7 from '../assets/image/portfolio7.png';
-import portfolio8 from '../assets/image/portfolio8.png';
-import portfolio9 from '../assets/image/portfolio9.png';
+import Image from 'next/image';
 import { X } from 'lucide-react';
+
+import portfolio1 from '@/assets/image/portfolio1.png';
+import portfolio2 from '@/assets/image/portfolio2.png';
+import portfolio3 from '@/assets/image/portfolio3.png';
+import portfolio4 from '@/assets/image/portfolio4.png';
+import portfolio5 from '@/assets/image/portfolio5.png';
+import portfolio6 from '@/assets/image/portfolio6.png';
+import portfolio7 from '@/assets/image/portfolio7.png';
+import portfolio8 from '@/assets/image/portfolio8.png';
+import portfolio9 from '@/assets/image/portfolio9.png';
 
 const portfolioData = [
   { img: portfolio1, title: "Bethel Christian High School Website" },
@@ -22,8 +26,8 @@ const portfolioData = [
   { img: portfolio9, title: "E-Recruitment BSI Syariah Website" },
 ];
 
-const Portofolio: React.FC = () => {
-  const [selectedItem, setSelectedItem] = useState<null | { img: string; title: string }>(null);
+export default function PortfolioGrid() {
+  const [selectedItem, setSelectedItem] = useState<null | { img: any; title: string }>(null);
 
   return (
     <>
@@ -56,11 +60,12 @@ const Portofolio: React.FC = () => {
                   onClick={() => setSelectedItem(item)}
                   className="p-4 transition duration-300 bg-white shadow-md cursor-pointer group rounded-xl hover:shadow-lg hover:-translate-y-1"
                 >
-                  <div className="p-3 bg-white rounded-lg">
-                    <img
+                  <div className="p-3 bg-white rounded-lg relative overflow-hidden">
+                    <Image
                       src={item.img}
                       alt={item.title}
                       className="object-cover w-full transition duration-300 rounded-md h-44 md:h-48 group-hover:scale-105"
+                      placeholder="blur"
                     />
                   </div>
                   <div className="mt-4">
@@ -108,16 +113,17 @@ const Portofolio: React.FC = () => {
             </div>
 
             {/* IMAGE */}
-            <img
-              src={selectedItem.img}
-              alt={selectedItem.title}
-              className="w-full max-h-[70vh] object-contain rounded-lg"
-            />
+            <div className="relative w-full h-64 md:h-72">
+              <Image
+                src={selectedItem.img}
+                alt={selectedItem.title}
+                fill
+                className="object-contain rounded-lg"
+              />
+            </div>
           </div>
         </div>
       )}
     </>
   );
-};
-
-export default Portofolio;
+}

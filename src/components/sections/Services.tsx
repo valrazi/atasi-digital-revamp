@@ -1,27 +1,27 @@
 import React from 'react';
-import { Monitor, Phone, SquareDashedBottomCode, PenTool } from 'lucide-react';
-import layananImg from '../../assets/image/layanan.png';
+import { Monitor, Phone, Bot, PenTool } from 'lucide-react';
+import layananImg from '@/assets/image/layanan.png';
 
-const Services: React.FC = () => {
+export default function Services() {
   const services = [
     {
-      title: 'Pembuatan Website',
-      desc: 'Kami menyediakan layanan pembuatan website profesional yang modern, responsif, dan menarik. Cocok untuk memperkuat identitas digital bisnis Anda.',
+      title: 'Website & Web App Development',
+      desc: 'Kami menyediakan layanan pembuatan website & aplikasi web kustom profesional yang modern, responsif, cepat, dan dioptimalkan untuk performa SEO terbaik.',
       icon: <Monitor size={20} />,
     },
     {
-      title: 'Pembuatan Aplikasi',
-      desc: 'Kami bantu Anda membangun aplikasi mobile yang user-friendly dan responsif, siap mendukung operasional dan kebutuhan bisnis di era digital.',
+      title: 'Aplikasi Mobile (iOS & Android)',
+      desc: 'Kami membangun aplikasi mobile native atau cross-platform (Flutter/React Native) yang tangguh dan ramah pengguna untuk memperluas jangkauan bisnis Anda.',
       icon: <Phone size={20} />,
     },
     {
-      title: 'Desain UI/UX',
-      desc: 'Desain antarmuka yang estetis dan fungsional untuk memberikan pengalaman terbaik kepada pengguna website atau aplikasi Anda.',
-      icon: <SquareDashedBottomCode size={20} />,
+      title: 'Sistem Chatbot & Otomatisasi AI',
+      desc: 'Tingkatkan pelayanan pelanggan 24/7 Anda dengan sistem chatbot otomatis pintar berbasis AI pada WhatsApp API, Telegram, atau integrasi web.',
+      icon: <Bot size={20} />,
     },
     {
-      title: 'Desain Grafis',
-      desc: 'Layanan desain kreatif untuk berbagai kebutuhan visual bisnis, mulai dari branding, ilustrasi, hingga konten promosi.',
+      title: 'UI/UX Design & IT Consulting',
+      desc: 'Desain antarmuka modern yang estetik dan konsultasi arsitektur teknologi informasi serta strategi digital guna menunjang kesuksesan bisnis Anda.',
       icon: <PenTool size={20} />,
     }
   ];
@@ -41,18 +41,18 @@ const Services: React.FC = () => {
               </h3>
 
               <h2 className="mb-1 text-lg font-extrabold md:text-xl text-brand-pink">
-                4 Layanan Atasi Digital Solusi Digital
+                4 Layanan Utama Atasi Digital
               </h2>
 
               <h2 className="mb-3 text-lg font-extrabold md:text-xl text-brand-orange">
-                Solusi Digital Impian Terpercaya
+                Solusi IT & Digital Impian Terpercaya
               </h2>
             </div>
 
             <div className="flex justify-center w-full mt-3 lg:mt-0">
               <img 
-                src={layananImg} 
-                alt="Ilustrasi"
+                src={layananImg.src} 
+                alt="Ilustrasi Layanan Atasi Digital"
                 className="object-contain w-[60%] max-w-xs md:max-w-sm mx-auto lg:mx-0 drop-shadow-lg"
               />
             </div>
@@ -66,7 +66,7 @@ const Services: React.FC = () => {
                 className="flex items-start gap-3 p-3 transition-all bg-white border border-gray-100 shadow-md rounded-xl hover:shadow-xl"
               >
                 {/* ICON */}
-                <div className="p-2 rounded-lg bg-gradient-to-r from-[#FF9100] to-[#C52067] text-white shrink-0">
+                <div className="p-2 rounded-lg bg-gradient-to-r from-[#FF9100] to-[#C52067] text-white shrink-0 flex justify-center items-center">
                   {service.icon}
                 </div>
 
@@ -88,6 +88,4 @@ const Services: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default Services;
+}
