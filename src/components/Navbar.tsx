@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Home, Monitor, Grid, MessageSquare, Phone, X
 } from 'lucide-react';
+import logoAtasi from '../assets/icon/logo_atasi_digital.png';
 
 const navLinks = [
   { name: 'Beranda', href: '/', icon: Home },
@@ -44,7 +45,7 @@ const Navbar: React.FC = () => {
             {/* Logo (IMAGE ONLY) */}
             <Link to="/" className="flex items-center">
               <img
-                src="/src/assets/icon/logo_atasi_digital.png"
+                src={logoAtasi}
                 alt="logo"
                 className="object-contain h-10"
               />
@@ -116,7 +117,7 @@ const Navbar: React.FC = () => {
           {/* Header */}
           <div className="flex items-center px-5 pb-3 border-b border-black/[0.06]">
             <img
-              src="/src/assets/icon/logo_atasi_digital.png"
+              src={logoAtasi}
               className="h-7"
             />
             <button

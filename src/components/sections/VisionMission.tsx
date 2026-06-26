@@ -1,4 +1,5 @@
 import React from 'react';
+import visimisiImg from '../../assets/image/visimisi.png';
 
 const VisionMission: React.FC = () => {
   return (
@@ -47,7 +48,7 @@ const VisionMission: React.FC = () => {
           {/* RIGHT IMAGE */}
           <div className="relative w-full lg:w-2/5 min-h-[250px] lg:min-h-0">
             <img
-              src="/src/assets/image/visimisi.png"
+              src={visimisiImg}
               alt="Tim Atasi Digital"
               className="absolute bottom-[-60px] right-0 w-[80%] max-w-md object-contain drop-shadow-xl"
             />

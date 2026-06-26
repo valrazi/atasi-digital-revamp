@@ -1,5 +1,6 @@
 import React from 'react';
 import { Monitor, Phone, SquareDashedBottomCode, PenTool } from 'lucide-react';
+import layananImg from '../../assets/image/layanan.png';
 
 const Services: React.FC = () => {
   const services = [
@@ -50,7 +51,7 @@ const Services: React.FC = () => {
 
             <div className="flex justify-center w-full mt-3 lg:mt-0">
               <img 
-                src="/src/assets/image/layanan.png" 
+                src={layananImg} 
                 alt="Ilustrasi"
                 className="object-contain w-[60%] max-w-xs md:max-w-sm mx-auto lg:mx-0 drop-shadow-lg"
               />

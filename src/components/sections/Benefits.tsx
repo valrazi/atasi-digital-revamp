@@ -1,4 +1,5 @@
 import React from 'react';
+import benefitImg from '../../assets/image/benefit.png';
 
 const Benefits: React.FC = () => {
   const benefits = [
@@ -43,7 +44,7 @@ const Benefits: React.FC = () => {
             {/* IMAGE */}
             <div className="flex justify-center w-full mt-3 md:mt-4">
               <img 
-                src="/src/assets/image/benefit.png" 
+                src={benefitImg} 
                 alt="Benefit"
                 className="object-contain w-[60%] max-w-xs md:max-w-sm mx-auto lg:mx-0 drop-shadow-lg"
               />

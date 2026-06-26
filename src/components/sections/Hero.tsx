@@ -1,4 +1,7 @@
 import React from 'react';
+import posting1 from '../../assets/image/posting1.png';
+import posting2 from '../../assets/image/posting2.png';
+import posting3 from '../../assets/image/posting3.png';
 
 const Hero: React.FC = () => {
   return (
@@ -41,14 +44,14 @@ const Hero: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-3">
 
           <img
-            src="/src/assets/image/posting1.png"
+            src={posting1}
             alt="Mockup 1"
             className="w-[45%] md:w-[25%] object-contain rounded-xl shadow-lg animate-fade-up 
             animate-float-slow"
           />
 
           <img
-            src="/src/assets/image/posting2.png"
+            src={posting2}
             alt="Mockup 2"
             className="w-[17%] md:w-[9%] object-contain rounded-xl shadow-lg 
             animate-fade-up"
@@ -56,7 +59,7 @@ const Hero: React.FC = () => {
           />
 
           <img
-            src="/src/assets/image/posting3.png"
+            src={posting3}
             alt="Mockup 3"
             className="w-[45%] md:w-[25%] object-contain rounded-xl shadow-lg 
             animate-fade-up animate-float-slow"

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, Globe, MessageCircle, Share2, Rss } from 'lucide-react';
+import logoAtasi from '../assets/icon/logo_atasi_digital.png';
 
 const Footer: React.FC = () => {
   return (
@@ -15,7 +16,7 @@ const Footer: React.FC = () => {
             {/* Brand */}
             <div>
               <img
-                src="/src/assets/icon/logo_atasi_digital.png"
+                src={logoAtasi}
                 alt="Logo"
                 className="mb-4 h-14"
               />
