@@ -1,0 +1,5 @@
+src/App.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/Footer.tsx(2,23): error TS2305: Module '"lucide-react"' has no exported member 'Instagram'.
+src/components/Footer.tsx(2,34): error TS2305: Module '"lucide-react"' has no exported member 'Facebook'.
+src/components/Footer.tsx(2,44): error TS2305: Module '"lucide-react"' has no exported member 'Twitter'.
+src/components/Footer.tsx(2,53): error TS2724: '"lucide-react"' has no exported member named 'Chrome'. Did you mean 'Home'?
